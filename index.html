@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Baju Online Interaktif</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+<style>
+body { font-family: Arial, sans-serif; scroll-behavior: smooth; }
+.hero { 
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1611599537120-44b376dbfc18?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; 
+    color: white; height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center; 
+}
+.hero h1 { font-size: 3rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+.hero p { font-size: 1.2rem; }
+
+.product-card img { height: 200px; object-fit: cover; border-radius: 8px; transition: transform 0.3s ease; }
+.product-card:hover img { transform: scale(1.05); }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.3s; }
+
+#cart { position: fixed; top: 20px; right: 20px; background: #ff5722; color: white; padding: 10px 15px; border-radius: 50px; cursor: pointer; z-index: 1000; }
+#cart span { font-weight: bold; }
+
+#cart-modal .modal-dialog { max-width: 400px; }
+.cart-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cart-item img { width: 50px; height: 50px; object-fit: cover; border-radius:5px; }
+.cart-item-name { flex: 1; margin-left: 10px; }
+.cart-item-qty button { margin: 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">TokoBajuKu</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div>
+        <h1>Gaya & Nyaman, Pilihanmu Ada di Sini!</h1>
+        <p>Temukan koleksi baju trendy yang bikin penampilanmu makin percaya diri.</p>
+    </div>
+</section>
+
+<!-- Cart Icon -->
+<div id="cart" data-bs-toggle="modal" data-bs-target="#cart-modal">🛒 <span id="cart-count">0</span></div>
+
+<!-- Produk Slider Section -->
+<section id="products" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Temukan Outfit Favoritmu!</h2>
+        <p class="text-center mb-4">Klik "Beli via WhatsApp" untuk dapatkan baju impianmu sekarang juga.</p>
+        <div class="text-center mb-4">
+            <button class="btn btn-outline-primary m-1" onclick="filterProducts('all')">Semua Koleksi</button>
+            <button class="btn btn-outline-primary m-1" onclick="filterProducts('Kaos')">Kaos Stylish</button>
+            <button class="btn btn-outline-primary m-1" onclick="filterProducts('Kemeja')">Kemeja Elegan</button>
+            <button class="btn btn-outline-primary m-1" onclick="filterProducts('Dress')">Dress Cantik</button>
+        </div>
+
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="product-list"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">Tentang Kami</h2>
+        <p class="text-center">
+        Sejak 2020, TokoBajuKu hadir untuk memberikan baju berkualitas dengan desain trendy dan harga terjangkau. <br>
+        Kami percaya setiap pakaian bisa membuatmu tampil percaya diri dan nyaman setiap saat.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Kontak Kami</h2>
+        <p class="text-center mb-4">Ada pertanyaan atau request khusus? Kirim pesanmu, kami siap membantu!</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nama</label>
+                        <input type="text" class="form-control" id="name" placeholder="Masukkan nama kamu">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Masukkan email kamu">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Pesan</label>
+                        <textarea class="form-control" id="message" rows="3" placeholder="Apa yang ingin kamu sampaikan?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-3 bg-dark text-white">
+    <div class="container">
+        <p>&copy; 2025 TokoBajuKu. Semua hak cipta dilindungi.</p>
+    </div>
+</footer>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cart-modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Keranjang Belanja Kamu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cart-items"></div>
+      <div class="modal-footer">
+        <strong>Total: Rp <span id="cart-total">0</span></strong>
+        <button class="btn btn-success" onclick="checkout()">Checkout Sekarang via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+const products = [
+    {name:"Kaos Casual", category:"Kaos", image:"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/48d8a17e2cde413aaff36b2914c9e2d4~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393", price:100000},
+    {name:"Kemeja Formal", category:"Kemeja", image:"https://www.shutterstock.com/image-photo/black-formal-shirt-mockup-dress-260nw-2552737065.jpg", price:150000},
+    {name:"Dress Cantik", category:"Dress", image:"https://img.lazcdn.com/g/p/71707de1981122fc4edf9b1b520acc24.jpg_720x720q80.jpg", price:200000},
+    {name:"Kaos Sporty", category:"Kaos", image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPwoWWSS-XIKX30q3XQEhsxgZNW93JOdtxfO9kArCtrKMgNLWtlbbBwRQYs6pgtIvqyRI&usqp=CAU", price:120000},
+];
+
+let cart = {};
+
+const productList = document.getElementById('product-list');
+
+function renderProducts(filter='all'){
+    productList.innerHTML = '';
+    let filtered = filter==='all'? products: products.filter(p=>p.category===filter);
+    filtered.forEach(p=>{
+        const slide = document.createElement('div');
+        slide.className='swiper-slide';
+        slide.innerHTML=`
+        <div class="card product-card h-100 text-center p-2">
+            <img src="${p.image}" alt="${p.name}">
+            <h5 class="mt-2">${p.name}</h5>
+            <p>Rp ${p.price.toLocaleString()}</p>
+            <button class="btn btn-success" onclick="addToCart('${p.name}')">Beli via WhatsApp</button>
+        </div>`;
+        productList.appendChild(slide);
+    });
+    swiper.update();
+}
+
+function addToCart(name){
+    const product = products.find(p=>p.name===name);
+    if(cart[name]){
+        cart[name].qty++;
+    }else{
+        cart[name]={...product, qty:1};
+    }
+    updateCart();
+}
+
+function updateCart(){
+    let count=0, total=0;
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML='';
+    for(let key in cart){
+        const item = cart[key];
+        count+=item.qty;
+        total+=item.price*item.qty;
+        const div = document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-qty">
+                <button class="btn btn-sm btn-secondary" onclick="changeQty('${key}',-1)">-</button>
+                ${item.qty}
+                <button class="btn btn-sm btn-secondary" onclick="changeQty('${key}',1)">+</button>
+            </div>
+        `;
+        cartItems.appendChild(div);
+    }
+    document.getElementById('cart-count').textContent=count;
+    document.getElementById('cart-total').textContent=total.toLocaleString();
+}
+
+function changeQty(name, delta){
+    cart[name].qty+=delta;
+    if(cart[name].qty<=0) delete cart[name];
+    updateCart();
+}
+
+function checkout(){
+    let message="Halo, saya ingin membeli:\n";
+    for(let key in cart){
+        const item = cart[key];
+        message+=`${item.name} x${item.qty} - Rp ${item.price*item.qty}\n`;
+    }
+    const waNumber="6281234567890";
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+// Initialize Swiper
+const swiper = new Swiper(".mySwiper", {
+    slidesPerView:1,
+    spaceBetween:20,
+    loop:true,
+    navigation:{ nextEl:".swiper-button-next", prevEl:".swiper-button-prev" },
+    pagination:{ el:".swiper-pagination", clickable:true },
+    breakpoints:{ 768:{slidesPerView:2}, 1024:{slidesPerView:3} }
+});
+
+renderProducts();
+</script>
+</body>
+</html>
